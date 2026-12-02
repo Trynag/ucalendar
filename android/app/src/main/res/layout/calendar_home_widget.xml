@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/home_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="top"
+    android:background="@drawable/shape_home_widget_bg"
+    android:padding="12dp">
+
+    <!-- Header bar (estilo liquid glass sin fecha debajo) -->
+    <LinearLayout
+        android:id="@+id/home_widget_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="10dp">
+
+        <!-- App icon badge -->
+        <FrameLayout
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:background="@drawable/shape_home_app_icon_bg">
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_calendar_small"
+                android:contentDescription="UCalendar" />
+        </FrameLayout>
+
+        <!-- Brand & status counter en una sola línea -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/home_widget_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="UCalendar"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/home_widget_dot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" • "
+                android:textColor="#94A3B8"
+                android:textSize="11.5sp" />
+
+            <TextView
+                android:id="@+id/home_widget_status_summary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3 pendientes"
+                android:textColor="#34D399"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Navigation and quick action buttons -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Button Previous -->
+            <FrameLayout
+                android:id="@+id/home_widget_btn_prev"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/shape_home_btn_round"
+                android:clickable="true"
+                android:focusable="true">
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_widget_prev"
+                    android:contentDescription="Anterior" />
+            </FrameLayout>
+
+            <!-- Page indicator -->
+            <TextView
+                android:id="@+id/home_widget_page_indicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:text="1 / 2"
+                android:textColor="#CBD5E1"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <!-- Button Next -->
+            <FrameLayout
+                android:id="@+id/home_widget_btn_next"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/shape_home_btn_round"
+                android:clickable="true"
+                android:focusable="true">
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_widget_next"
+                    android:contentDescription="Siguiente" />
+            </FrameLayout>
+
+            <!-- Quick Add button -->
+            <FrameLayout
+                android:id="@+id/home_widget_btn_add"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/shape_home_add_btn"
+                android:clickable="true"
+                android:focusable="true">
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_widget_add"
+                    android:contentDescription="Nueva Entrega" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Empty state container -->
+    <LinearLayout
+        android:id="@+id/home_widget_empty_state"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="70dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_calendar_small"
+            android:alpha="0.4" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="No hay entregas pendientes"
+            android:textColor="#94A3B8"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Toca + para agregar una entrega académica"
+            android:textColor="#64748B"
+            android:textSize="9.5sp" />
+    </LinearLayout>
+
+    <!-- Tasks container: Dynamic 2-row layout with flow behavior -->
+    <LinearLayout
+        android:id="@+id/home_widget_cards_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Fila 1: Permite colocar 2 items lado a lado si caben en el ancho -->
+        <LinearLayout
+            android:id="@+id/home_widget_row_1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="6dp">
+
+            <!-- Slot 1 -->
+            <LinearLayout
+                android:id="@+id/home_widget_slot_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/shape_home_card_bg_state_1"
+                android:paddingStart="10dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="7dp"
+                android:paddingBottom="7dp"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <!-- Floating Indicator bar -->
+                <ImageView
+                    android:id="@+id/home_widget_indicator_1"
+                    android:layout_width="3.5dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="9dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/shape_indicator_state_1" />
+
+                <!-- Text info: Title and Date/Time -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/home_widget_title_1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:maxWidth="160dp"
+                        android:text="P2"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2.5dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:src="@drawable/ic_calendar_small"
+                            android:alpha="0.85" />
+
+                        <TextView
+                            android:id="@+id/home_widget_date_1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4.5dp"
+                            android:singleLine="true"
+                            android:text="Lun, 5 oct • 23:59"
+                            android:textColor="#D8ECD9"
+                            android:textSize="9.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Slot 2 -->
+            <LinearLayout
+                android:id="@+id/home_widget_slot_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/shape_home_card_bg_state_2"
+                android:paddingStart="10dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="7dp"
+                android:paddingBottom="7dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <!-- Floating Indicator bar -->
+                <ImageView
+                    android:id="@+id/home_widget_indicator_2"
+                    android:layout_width="3.5dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="9dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/shape_indicator_state_2" />
+
+                <!-- Text info: Title and Date/Time -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/home_widget_title_2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:maxWidth="160dp"
+                        android:text="P3"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2.5dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:src="@drawable/ic_calendar_small"
+                            android:alpha="0.85" />
+
+                        <TextView
+                            android:id="@+id/home_widget_date_2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4.5dp"
+                            android:singleLine="true"
+                            android:text="Jue, 15 oct • 23:59"
+                            android:textColor="#F5EBD7"
+                            android:textSize="9.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Fila 2: Permite colocar otros 2 items lado a lado -->
+        <LinearLayout
+            android:id="@+id/home_widget_row_2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Slot 3 -->
+            <LinearLayout
+                android:id="@+id/home_widget_slot_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/shape_home_card_bg_state_3"
+                android:paddingStart="10dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="7dp"
+                android:paddingBottom="7dp"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <!-- Floating Indicator bar -->
+                <ImageView
+                    android:id="@+id/home_widget_indicator_3"
+                    android:layout_width="3.5dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="9dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/shape_indicator_state_3" />
+
+                <!-- Text info: Title and Date/Time -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/home_widget_title_3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:maxWidth="160dp"
+                        android:text="P1"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2.5dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:src="@drawable/ic_calendar_small"
+                            android:alpha="0.85" />
+
+                        <TextView
+                            android:id="@+id/home_widget_date_3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4.5dp"
+                            android:singleLine="true"
+                            android:text="Vie, 30 oct • 23:59"
+                            android:textColor="#D8ECD9"
+                            android:textSize="9.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Slot 4 -->
+            <LinearLayout
+                android:id="@+id/home_widget_slot_4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/shape_home_card_bg_state_4"
+                android:paddingStart="10dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="7dp"
+                android:paddingBottom="7dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <!-- Floating Indicator bar -->
+                <ImageView
+                    android:id="@+id/home_widget_indicator_4"
+                    android:layout_width="3.5dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="9dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/shape_indicator_state_4" />
+
+                <!-- Text info: Title and Date/Time -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/home_widget_title_4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:maxWidth="160dp"
+                        android:text="P4"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2.5dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:src="@drawable/ic_calendar_small"
+                            android:alpha="0.85" />
+
+                        <TextView
+                            android:id="@+id/home_widget_date_4"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4.5dp"
+                            android:singleLine="true"
+                            android:text="Sáb, 31 oct • 23:59"
+                            android:textColor="#D8ECD9"
+                            android:textSize="9.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

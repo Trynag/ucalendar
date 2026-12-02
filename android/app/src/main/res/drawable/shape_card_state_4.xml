@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="16dp" />
+    <!-- Fondo traslúcido: Color.fromRGBO(107, 114, 128, 0.25) -> #406B7280 -->
+    <solid android:color="#406B7280" />
+    <stroke
+        android:width="1dp"
+        android:color="#26FFFFFF" />
+</shape>

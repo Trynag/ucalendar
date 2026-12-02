@@ -1,0 +1,109 @@
+# ==============================================================================
+# UCalendar - .gitignore (Flutter + Android / iOS)
+# ==============================================================================
+
+# ─── Sistema operativo ────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.directory
+*~
+*.swp
+*.swo
+
+# ─── IDEs y Editores ──────────────────────────────────────────────────────────
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+.atom/
+.history
+*.sublime-project
+*.sublime-workspace
+
+# ─── Herramientas / Agentes de IA locales ─────────────────────────────────────
+.agents/
+.claude/
+.cursor/
+.gemini/
+
+# ─── Variables de entorno, credenciales y firma ───────────────────────────────
+.env
+.env.*
+!.env.example
+key.properties
+**/*.keystore
+**/*.jks
+*.p12
+*.mobileprovision
+
+# ─── Flutter / Dart / Pub ─────────────────────────────────────────────────────
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+**/doc/api/
+.widget_preview/
+migrate_working_dir/
+
+# Symbolication y ofuscación
+app.*.symbols
+app.*.map.json
+
+# ─── Android / Gradle / Kotlin ────────────────────────────────────────────────
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/captures/
+android/.cxx/
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+**/GeneratedPluginRegistrant.java
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# ─── iOS / macOS ──────────────────────────────────────────────────────────────
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/ephemeral/
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/macos/Flutter/ephemeral/
+**/macos/Pods/
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+xcuserdata/
+DerivedData/
+.swiftpm/
+
+# ─── Bases de datos locales, logs y temporales ────────────────────────────────
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.temp
+*.bak
+*.pyc
+.build/
+.buildlog/
+.svn/

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UCalendar</string>
+    <string name="appwidget_name">UCalendar • Entregas</string>
+    <string name="appwidget_description">Visualiza tus próximas entregas académicas y nivel de urgencia directamente en tu pantalla de inicio.</string>
+</resources>
